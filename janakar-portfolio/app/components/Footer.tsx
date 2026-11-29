@@ -9,6 +9,12 @@ import { useMobius } from '@/app/context/MobiusContext'
 const TIME_ZONE = 'Asia/Kolkata'
 const PLACE = 'Ahmedabad, Gujarat'
 
+const CREDITS = [
+  { name: 'Rachel Chen', href: 'https://www.rachelchen.tech' },
+  { name: 'Benji Taylor', href: 'https://benji.org' },
+  { name: 'Andrea Pinto', href: 'https://agpinto.com' },
+]
+
 const clockFmt = new Intl.DateTimeFormat('en-US', {
   timeZone: TIME_ZONE,
   hour: 'numeric',
@@ -120,6 +126,25 @@ export default function Footer({ inColumn = false }: { inColumn?: boolean }) {
             </span>
           </p>
         </div>
+        <p
+          className="m-0 mt-1 text-right text-[10px] leading-[14px] tracking-[-0.02px] text-[var(--muted-color)]"
+          style={{ fontFamily: 'var(--font-inter)', fontWeight: 460 }}
+        >
+          Credits to inspirers{' '}
+          {CREDITS.map((c, i) => (
+            <span key={c.href}>
+              {i > 0 && (i === CREDITS.length - 1 ? ' and ' : ', ')}
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 decoration-[0.5px] hover:opacity-70"
+              >
+                {c.name}
+              </a>
+            </span>
+          ))}
+        </p>
       </div>
     </footer>
   )
