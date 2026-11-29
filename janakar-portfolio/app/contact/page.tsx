@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Footer from '@/app/components/Footer'
 
-const h2 = 'm-0 pt-4 text-[15px] font-crimson font-normal leading-normal tracking-[-0.13px] text-balance'
+const h2 = 'm-0 pt-4 text-[15px] font-libre font-normal leading-normal tracking-[-0.13px] text-balance'
 const link = 'basic-link'
 
 export default function Contact() {

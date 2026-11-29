@@ -47,11 +47,10 @@ function getClock(now = new Date()): Clock {
   return { hour, minute, period, sleeping }
 }
 
-export default function Footer() {
+export default function Footer({ inColumn = false }: { inColumn?: boolean }) {
   const [clock, setClock] = useState<Clock | null>(null)
   const [ready, setReady] = useState(false)
   const { listening } = useMobius()
-
   useEffect(() => {
     const tick = () => setClock(getClock())
     tick()
@@ -66,12 +65,16 @@ export default function Footer() {
 
   return (
     <footer className="w-full z-10 relative">
-      {/* benji.org: same page column, footer padded 40px / 80px, plus the column's 2.5rem bottom */}
-      <div className="max-w-[36.375rem] mx-auto px-4 pt-24 pb-30 max-[768px]:px-6 max-[768px]:pt-16 max-[768px]:pb-20">
+      {/* In the page flow at the bottom, so it appears as the reader scrolls to the end. */}
+      <div className={`w-full pt-16 pb-6 max-[768px]:pb-10 ${inColumn ? '' : 'px-6 max-[768px]:px-4'}`}>
         <div className="w-full">
           <p
-            className="m-0 text-[13px] leading-[20px] tracking-[-0.04px] text-[var(--muted-color)]"
-            style={{ fontFamily: 'var(--font-inter)', fontWeight: 460, fontVariantNumeric: 'tabular-nums' }}
+            className="m-0 text-right text-[13px] leading-[20px] tracking-[-0.04px] text-[var(--muted-color)]"
+            style={{
+              fontFamily: 'var(--font-inter)',
+              fontWeight: 460,
+              fontVariantNumeric: 'tabular-nums',
+            }}
           >
             <span
               style={{

@@ -1,0 +1,714 @@
+/*
+ * Case-study pages. Sizes follow rachelchen.tech/projects/openai at a 1440px
+ * window: 913px cover, 680px column, 16:9 pictures, square corners. Serif for
+ * headings, the site's grotesk for everything else.
+ */
+
+.cs-page {
+  --cs-ink: #32404f;
+  --cs-muted: rgba(50, 64, 79, 0.55);
+  --cs-faint: rgba(50, 64, 79, 0.4);
+  --cs-tile: #eff0f1;
+  --cs-line: rgba(50, 64, 79, 0.1);
+  --cs-wide: 913px;
+  --cs-col: 680px;
+  /* The site's neutral greys become the reference's slate for the back link, the index and the footer */
+  --muted-color: rgba(50, 64, 79, 0.4);
+  --muted-hover-color: rgba(50, 64, 79, 0.8);
+  --toc-color: rgba(50, 64, 79, 0.4);
+  --toc-active-color: rgba(50, 64, 79, 0.8);
+  color: var(--cs-ink);
+}
+
+/* The page covers the Möbius canvas and the top frost; the site footer sits on the canvas again below. */
+body.dark .cs-page {
+  --cs-ink: #e8edf2;
+  --cs-muted: rgba(232, 237, 242, 0.68);
+  --cs-faint: rgba(232, 237, 242, 0.5);
+  --cs-tile: #14181f;
+  --cs-line: rgba(232, 237, 242, 0.14);
+  --muted-color: rgba(232, 237, 242, 0.5);
+  --muted-hover-color: rgba(232, 237, 242, 0.8);
+  --toc-color: rgba(232, 237, 242, 0.5);
+  --toc-active-color: rgba(232, 237, 242, 0.8);
+}
+
+/* Light case-study pages use a flat light grey, a little lighter than rachelchen.tech's (about #f3f3f3 in her screenshots), not the site's #fdfdfc */
+body:not(.dark):has(.cs-page) {
+  background-color: #f8f8f8;
+}
+
+body:not(.dark) .cs-page {
+  --body-bg: #f8f8f8;
+}
+
+
+body:has(.cs-page) .top-frost,
+body:has(.cs-page) .mobius-bg {
+  display: none;
+}
+
+.cs-body {
+  position: relative;
+  z-index: 10;
+  background: var(--body-bg);
+  padding: 0 1.5rem 2rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+}
+
+.cs-page > footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---------------- Cover ---------------- */
+
+.cs-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  overflow: hidden;
+  width: 100%;
+  max-width: var(--cs-wide);
+  aspect-ratio: 16 / 9;
+  margin: 5rem auto 0;
+  background:
+    radial-gradient(55% 90% at 12% 18%, var(--cs-c1) 0%, transparent 70%),
+    radial-gradient(60% 80% at 88% 22%, var(--cs-c2) 0%, transparent 70%),
+    radial-gradient(70% 90% at 70% 110%, var(--cs-c3) 0%, transparent 70%),
+    radial-gradient(40% 60% at 4% 105%, var(--cs-c4) 0%, transparent 70%),
+    var(--cs-c1);
+}
+
+/* Fine grain so the gradient reads as printed, not rendered */
+.cs-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The mark has no box. It is blue, so it is drawn white to read on the cover, the size of the title */
+.cs-logo {
+  width: clamp(2.5rem, 7vw, 4.5rem);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* The index pane sits above the page body; under 1080px it stacks on top */
+.cs-page > aside {
+  z-index: 20;
+}
+
+/* Centre the page in what is left of the pane, so the cover never sits under it */
+@media (min-width: 1081px) {
+  /* The reference scales with the window (measured at 1280 to 2560): cover = 2/3 vw - 47px, column = 1/2 vw - 40px */
+  .cs-page {
+    --cs-wide: calc(66.667vw - 47px);
+    --cs-col: calc(50vw - 40px);
+  }
+
+  /* The reference's cover and column sit 8px left of the window centre (measured at 1440 and 1920) */
+  .cs-body {
+    padding-inline: 1.5rem calc(1.5rem + 16px);
+  }
+
+  /* Our own style: back link at the top-left, the section list pinned to the bottom-left */
+  .cs-page > aside {
+    top: 24px;
+    left: 24px;
+    bottom: 24px;
+    justify-content: space-between;
+  }
+
+  .cs-page > aside a,
+  .cs-page > aside .crumb {
+    font-size: 15px;
+    line-height: 15px;
+  }
+
+  /* Each page name stays on one line; the list is as wide as its longest name */
+  .cs-page > aside nav {
+    max-width: none;
+  }
+
+  .cs-page > aside nav a {
+    white-space: nowrap;
+  }
+
+  .cs-page > aside nav ul {
+    gap: 0.375rem;
+  }
+
+  .cs-hero {
+    margin-top: 240px;
+  }
+
+  .cs-intro {
+    padding-top: 2.5rem;
+  }
+
+  .cs-headline {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 1080px) {
+  .cs-page > aside {
+    padding: 1.5rem 1.5rem 0;
+    position: relative;
+    inset: auto; /* drops the desktop top/left offsets, which otherwise push the pane 80px off-screen */
+    z-index: 10;
+    background: var(--body-bg);
+  }
+}
+
+.cs-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-hero h1 {
+    animation: cs-title 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes cs-title {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* ---------------- Column ---------------- */
+
+.cs-wrap {
+  max-width: var(--cs-col);
+  margin: 0 auto;
+}
+
+.cs-intro {
+  padding: 3rem 0 0;
+}
+
+.cs-headline {
+  margin: 0;
+  font-family: var(--font-family-libre);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+.cs-summary {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  color: var(--cs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--cs-line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Label muted, value in the full ink, as on the reference */
+.cs-meta dt {
+  margin-bottom: 0.25rem;
+  color: var(--cs-muted);
+  font-weight: 400;
+}
+
+.cs-meta dd {
+  margin: 0;
+  color: var(--cs-ink);
+}
+
+/* ---------------- Sections ---------------- */
+
+/* Each section opens with a hairline */
+.cs-section {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cs-line);
+  scroll-margin-top: 1.5rem;
+}
+
+.cs-label {
+  margin: 0 0 1rem;
+  color: var(--cs-muted);
+  font-size: 0.9375rem;
+}
+
+.cs-section h2 {
+  margin: 0;
+  font-family: var(--font-family-libre);
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  /* Fills each line; only keeps a lone last word off its own line */
+  text-wrap: pretty;
+}
+
+.cs-p {
+  margin: 1rem 0 0;
+  color: var(--cs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cs-h3 {
+  margin: 2rem 0 0;
+  font-family: var(--font-family-libre);
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+/* Short columns, no boxes: a hairline over each */
+.cs-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-points li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-points h3,
+.cs-split-text h3 {
+  margin: 0;
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.cs-points p,
+.cs-split-text p {
+  margin: 0.375rem 0 0;
+  color: var(--cs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Repo cards: a file-tree peek on top, the link as its own row at the bottom */
+.cs-repos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-repo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.cs-repo:hover,
+.cs-repo:focus-visible {
+  border-color: var(--cs-accent, var(--cs-ink));
+}
+
+.cs-repo h3 {
+  margin: 0;
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.cs-repo p {
+  margin: 0.375rem 0 0;
+  color: var(--cs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cs-repo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--cs-ink);
+  font-size: 0.8125rem;
+}
+
+.cs-repo-link > span:not(.sr-only) {
+  flex: 1;
+  min-width: 0;
+  /* Three cards share a row, so a long label wraps instead of being cut */
+  overflow-wrap: anywhere;
+}
+
+.cs-repo-arrow {
+  flex: none;
+  color: var(--cs-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cs-repo:hover .cs-repo-arrow,
+.cs-repo:focus-visible .cs-repo-arrow {
+  color: var(--cs-accent, var(--cs-ink));
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-repo-arrow {
+    transition: none;
+  }
+}
+
+/* ---------------- Media ---------------- */
+
+.cs-figure {
+  margin: 2rem 0 0;
+}
+
+.cs-figure figcaption {
+  padding-top: 0.75rem;
+  color: var(--cs-faint);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.cs-tile {
+  overflow: hidden;
+  background: var(--cs-tile);
+}
+
+/* Every picture is 16:9, as on the reference; object-fit trims the odd screenshot */
+.cs-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Two pictures side by side: 323px each with a 34px gap in the 680px column */
+.cs-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.125rem;
+  margin-top: 2rem;
+}
+
+.cs-split-text {
+  margin-top: 1rem;
+}
+
+/* Demos draw their own ground; square it like the pictures */
+.cs-figure .project-demo-frame {
+  border-radius: 0;
+}
+
+/* ---------------- Video, Flows, Quote & Metrics ---------------- */
+
+.cs-hero-video {
+  width: 100%;
+  height: 100%;
+}
+
+/* An intro scene over the main one: both fill the same cell, the intro fades away over it */
+.cs-intro-stack {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.cs-intro-stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.cs-intro-top {
+  opacity: 1;
+  transition: opacity 0.7s ease;
+}
+
+.cs-intro-top[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cs-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--cs-tile);
+}
+
+.cs-video-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-video-controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  gap: 0.375rem;
+  opacity: 0.85;
+  transition: opacity 0.18s ease;
+}
+
+.cs-video-wrap:hover .cs-video-controls,
+.cs-video-wrap:focus-within .cs-video-controls {
+  opacity: 1;
+}
+
+.cs-video-controls button {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: rgba(17, 24, 39, 0.72);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.cs-video-controls button:hover {
+  background: rgba(17, 24, 39, 0.9);
+}
+
+/* 60% visual | 40% bottom-aligned editorial row */
+.cs-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.75rem;
+  align-items: end;
+  margin-top: 2.25rem;
+}
+
+.cs-flow-text h3 {
+  margin: 0;
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.cs-flow-text p {
+  margin: 0.45rem 0 0;
+  color: var(--cs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Italic serif pivot statement */
+.cs-quote {
+  margin: 2.25rem 0 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--cs-accent, var(--cs-line));
+  font-family: var(--font-family-libre);
+  font-style: italic;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  line-height: 1.45;
+  color: var(--cs-ink);
+}
+
+/* 3-up numeric outcomes strip */
+.cs-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-metrics li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.cs-metric-value {
+  font-family: var(--font-family-libre);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--cs-ink);
+}
+
+.cs-metric-label {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--cs-ink);
+}
+
+.cs-metric-detail {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--cs-muted);
+}
+
+.cs-inline-code {
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  background: var(--cs-tile);
+  color: var(--cs-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* ---------------- Entrance ---------------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-reveal {
+      animation: cs-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes cs-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* ---------------- Narrow ---------------- */
+
+@media (max-width: 768px) {
+  .cs-body {
+    padding: 0 1rem 2rem;
+  }
+
+  /* Top bar like the reference: back link on the page gutter, a hairline, then the cover */
+  .cs-page > aside {
+    padding: 1rem;
+    background-image: linear-gradient(var(--cs-line), var(--cs-line));
+    background-size: calc(100% - 2rem) 1px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* Reference bar: 15px breadcrumb in a 32px row */
+  .cs-page > aside .crumb {
+    min-height: 2rem;
+    font-size: 15px;
+    line-height: 1.25rem;
+  }
+
+  /* Padding, not a hero margin: the margin would collapse out of the body and show the canvas */
+  .cs-body {
+    padding-top: 2rem; /* bar gap 24px + 8px */
+    /* A full-height mask re-rasterizes on every scroll frame on phones; the footer already ends the page */
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .cs-hero {
+    margin-top: 0;
+  }
+
+  .cs-intro {
+    padding-top: 2.5rem;
+  }
+
+  .cs-headline {
+    font-size: 2rem;
+  }
+
+  .cs-section h2 {
+    font-size: 1.75rem;
+  }
+
+  .cs-h3 {
+    font-size: 1.125rem;
+  }
+
+  /* Reference: one column, no rule, 16px between items */
+  .cs-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Reference: each section opens with a hairline, 64px after the one before */
+  .cs-section {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cs-line);
+  }
+
+  .cs-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cs-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cs-metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* One topic per row on a phone, as on the reference */
+  .cs-points,
+  .cs-repos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Reference: three meta columns from 640px */
+@media (min-width: 640px) and (max-width: 768px) {
+  .cs-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

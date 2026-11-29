@@ -24,7 +24,7 @@ const config: Config = {
         'rasa': 'var(--font-rasa)',
         'bitter': 'var(--font-bitter)',
         'lora': 'var(--font-family-lora)',
-        'crimson': 'var(--font-family-crimson)',
+        'libre': 'var(--font-family-libre)',
         'goudy': 'var(--font-family-goudy)',
         'arial': 'var(--font-family-arial)',
         'courier': 'var(--font-family-courier)',

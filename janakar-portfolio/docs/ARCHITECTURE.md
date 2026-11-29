@@ -82,7 +82,7 @@ All tunable values live in `MOBIUS_CONFIG` at the top of `MobiusContext.tsx`:
 |------|-------|---------|
 | Geist | Body text (default) | `next/font/google` |
 | Bitter | CSS variable available | `next/font/google` |
-| Crimson Text | Body paragraphs (`.font-crimson`) | `next/font/google` |
+| Libre Baskerville | Body paragraphs (`.font-libre`) | `next/font/google` |
 | Sorts Mill Goudy | CSS variable available | `next/font/google` |
 | Courier New | Footer equations (`.font-courier`) | System font |
 

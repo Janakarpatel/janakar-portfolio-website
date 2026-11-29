@@ -4,7 +4,7 @@
   --font-family-haskoy: var(--font-haskoy), "Haskoy", sans-serif;
   --font-family-rasa: var(--font-rasa), "Rasa", serif;
   --font-family-lora: "Lora", serif;
-  --font-family-crimson: var(--font-crimson), "Crimson Text", serif;
+  --font-family-libre: var(--font-libre), "Libre Baskerville", serif;
   --font-family-goudy: var(--font-goudy), "Sorts Mill Goudy", serif;
   --font-family-arial: Arial, sans-serif;
   --font-family-courier: "Courier New", Courier, monospace;
@@ -18,6 +18,7 @@
   --muted-hover-color: rgba(0, 0, 0, 0.8);
   --toc-color: rgba(18, 18, 18, 0.4);
   --toc-active-color: rgba(18, 18, 18, 0.8);
+  --toc-accent: #2511ae; /* Möbius dark stop */
   --line-color: #f2f2f2;
   --headphone-pad-color: #f7941d; /* Walkman-era orange foam */
   
@@ -58,6 +59,13 @@ html::-webkit-scrollbar {
   display: none; /* hide scrollbar in WebKit browsers */
 }
 
+/* Touch devices skip Lenis, so in-page links glide natively there */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -66,6 +74,12 @@ body {
   background-color: var(--body-bg);
   color: var(--body-color);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Selection as on rachelchen.tech: accent text on a 10% accent wash, in the site's purple */
+::selection {
+  background-color: color-mix(in srgb, var(--toc-accent) 10%, transparent);
+  color: var(--toc-accent);
 }
 
 /* benji.org top frost: soft white fade only (no blur), above main/footer (z-10). */
@@ -110,6 +124,7 @@ body.dark {
   --muted-hover-color: rgba(255, 255, 255, 0.8);
   --toc-color: rgba(255, 255, 255, 0.4);
   --toc-active-color: rgba(255, 255, 255, 0.8);
+  --toc-accent: #bfbafa; /* Möbius light stop, readable on dark */
   --line-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -158,6 +173,17 @@ body.dark .text-secondary {
 
 .basic-link {
   font-weight: inherit;
+}
+
+/* A button used as a link (in-page scroll): looks like the text around it. :where keeps .footnote-ref's size winning */
+:where(button.basic-link) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
 }
 
 .hover-link::before,
@@ -239,7 +265,7 @@ body.dark .text-secondary {
 .article-prose section:not(.footnotes) > h2 {
   margin: 0;
   padding: 4rem 0 1.5rem;
-  font-family: var(--font-family-crimson);
+  font-family: var(--font-family-libre);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: normal;
@@ -271,6 +297,19 @@ body.dark .text-secondary {
   position: relative;
   border-radius: 0.5rem;
   background: var(--line-color);
+}
+
+/* Demos break out of the reading column to about their design width */
+.project-figure--wide {
+  position: relative;
+  left: 50%;
+  width: min(42rem, calc(100vw - 3rem));
+  translate: -50% 0;
+}
+
+.project-demo-frame {
+  overflow: hidden;
+  border-radius: 0.75rem;
 }
 
 .project-figure-frame img {
@@ -390,8 +429,8 @@ body.dark .basic-link:hover::before {
   font-family: var(--font-family-rasa);
 }
 
-.font-crimson {
-  font-family: var(--font-family-crimson);
+.font-libre {
+  font-family: var(--font-family-libre);
 }
 
 .font-inter {

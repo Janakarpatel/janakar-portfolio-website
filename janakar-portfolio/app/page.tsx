@@ -19,7 +19,7 @@ export default function Home() {
           <header className="m-0 flex flex-col items-start max-[768px]:w-full max-[480px]:w-full">
             <div className="w-full flex flex-col gap-0">
               <div className="flex items-center justify-between gap-4">
-                <h1 className="m-0 p-0 flex items-start gap-2 text-[16px] font-haskoy font-semibold tracking-[--letter-spacing-custom-tighter] leading-none text-primary">
+                <h1 className="m-0 p-0 flex items-start gap-2 text-[16px] font-inter font-semibold tracking-[--letter-spacing-custom-tighter] leading-none text-primary">
                   <span>Janakar Patel</span>
                   <span className="font-normal tracking-normal leading-none">
                     <span lang="gu" className="font-rasa text-[18px]">
@@ -114,11 +114,17 @@ export default function Home() {
           </p>
 
           <PostList id="projects" title="Projects" posts={projects} />
+          <p className="m-0 mt-3 max-w-xl text-[14px] font-inter font-[460] tracking-[-0.09px] text-[var(--muted-color)] leading-5 pl-[6.75rem] max-[520px]:pl-[3.75rem]">
+            More projects coming soon. I&apos;m still writing them up in the workshop.
+          </p>
           <PostList id="writing" title="Writing" posts={writings} />
           <PostList id="blog" title="Blog" posts={blogs} />
         </div>
       </main>
-      <Footer />
+      {/* Same column as the content above, so the clock lines up with the text */}
+      <div className="w-full max-w-[36.375rem] mx-auto px-4 max-[768px]:px-6">
+        <Footer inColumn />
+      </div>
     </div>
   )
 }

@@ -1,0 +1,197 @@
+/* CliNe hero: an article in a browser, the extension popup beside its toolbar icon. */
+
+.ch .ss-stage {
+  overflow: hidden;
+  background: none;
+}
+
+/* Inset at the sides and top, off the bottom */
+.ch-win {
+  position: absolute;
+  left: 72px;
+  top: 56px;
+  width: 816px;
+  height: 560px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ch-page {
+  background: var(--ss-surface);
+  padding: 0 56px;
+  display: grid;
+  align-content: start;
+}
+
+.ch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ch-nav {
+  display: flex;
+  gap: 20px;
+}
+
+.ch-headline {
+  margin: 74px 0 0;
+  max-width: 430px;
+  color: #161616;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ch-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 22px;
+}
+
+/* A photo's wash, not an illustration */
+.ch-photo {
+  height: 200px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #dfe6ef 0%, #f4f6f9 100%);
+}
+
+.ch-ext {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 10px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.ch-ext img {
+  display: block;
+  width: 18px;
+  height: auto;
+}
+
+.ch-ext[data-hover] {
+  background: var(--ss-ink-2);
+}
+
+/* Second site: a dark teal masthead, a cream page, a sans headline, a tall photo beside the text */
+.ch-win[data-theme='1'] .ch-page {
+  background: #f8f5ee;
+}
+
+.ch-page {
+  transition: background-color 0.26s ease;
+}
+
+.ch-win[data-theme='1'] .ch-top {
+  height: 60px;
+  margin: 0 -56px;
+  padding: 0 56px;
+  border-bottom: 0;
+  background: #0e4a4f;
+}
+
+.ch-mark {
+  width: 104px;
+  height: 12px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.ch-navbar {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.ch-nav .ch-navbar + .ch-navbar {
+  margin-left: 20px;
+}
+
+.ch-grid {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 36px;
+  margin-top: 74px;
+}
+
+.ch-grid .ch-headline {
+  margin-top: 16px;
+  max-width: none;
+  color: #1b1b1b;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 33px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.ch-grid .ch-meta {
+  margin: 20px 0 22px;
+}
+
+.ch-lines {
+  display: grid;
+  gap: 8px;
+}
+
+.ch-kicker {
+  display: block;
+  width: 64px;
+  height: 6px;
+  border-radius: 3px;
+  background: #0e4a4f;
+}
+
+.ch-photo--tall {
+  height: 300px;
+  margin: 0;
+  border-radius: 4px;
+  background: linear-gradient(170deg, #e6d9c3 0%, #f3ecdd 100%);
+}
+/* A page load: the whole article fades, then the next one arrives */
+.ch-content {
+  transition: opacity 0.26s ease;
+}
+
+.ch-content[data-fade] {
+  opacity: 0;
+}
+/* Chrome's own alert: hangs flush under the address bar, small type, a square blue button */
+.ch-dialog {
+  position: absolute;
+  padding: 16px 20px 14px;
+  display: grid;
+  gap: 6px;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  box-shadow: var(--ss-shadow-float);
+  color: #202124;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ch-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+
+.ch-dialog-ok {
+  padding: 5px 20px;
+  border-radius: 4px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #1a73e8;
+}

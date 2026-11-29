@@ -1,14 +1,15 @@
 import type { Post, PostKind } from './types'
-import b2bInvoiceAnalytics from './posts/b2b-invoice-analytics'
-import palmauthEdge from './posts/palmauth-edge'
 import clineAi from './posts/cline-ai'
-import pseudoAi from './posts/pseudo-ai'
+// Disabled until curated — re-add to `posts` below one by one:
+// import b2bInvoiceAnalytics from './posts/b2b-invoice-analytics'
+// import palmauthEdge from './posts/palmauth-edge'
+// import pseudoAi from './posts/pseudo-ai'
 
 /**
  * Registry of all posts. Add a file under content/posts/ and import it here.
  * kind: 'project' | 'writing' | 'blog' — home lists each kind separately.
  */
-const posts: Post[] = [b2bInvoiceAnalytics, palmauthEdge, clineAi, pseudoAi]
+const posts: Post[] = [clineAi]
 
 export type { Post, PostKind, PostBlock, PostSection } from './types'
 

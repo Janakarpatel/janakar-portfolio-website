@@ -351,11 +351,24 @@ export function MobiusProvider({ children }: { children: React.ReactNode }) {
     const uniforms = material.uniforms
     const posLen = positions.length
 
+    // Phones run the particle update on the same thread as scrolling; 30fps there keeps scroll smooth.
+    const minFrameMs = window.matchMedia('(pointer: coarse)').matches ? 1000 / 30 - 2 : 0
+    let lastDrawn = 0
+
     function tick() {
       if (!isAnimatingRef.current) {
         animationIdRef.current = null
         return
       }
+
+      // Hidden on case-study pages (display: none), so skip the particle update and draw
+      const hidden = canvas.getClientRects().length === 0
+      const now = performance.now()
+      if (hidden || now - lastDrawn < minFrameMs) {
+        animationIdRef.current = requestAnimationFrame(tick)
+        return
+      }
+      lastDrawn = now
 
       const dt = Math.min(clock.getDelta(), 1 / 30)
       const elapsed = clock.elapsedTime

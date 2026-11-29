@@ -1,28 +1,37 @@
 import Link from 'next/link'
+import ScrollLink from './ScrollLink'
 
 /**
  * Plain text with:
  * - `[label](url)` → basic-link
  * - `^[1]` → footnote superscript (benji-style small element)
+ * - `` `code` `` → inline monospace code
  */
 export default function ProjectRichText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\^\[\d+\])/g)
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\^\[\d+\]|`[^`]+`)/g)
 
   return (
     <>
       {parts.map((part, i) => {
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          return (
+            <code key={i} className="cs-inline-code">
+              {part.slice(1, -1)}
+            </code>
+          )
+        }
         const fn = /^\^\[(\d+)\]$/.exec(part)
         if (fn) {
           return (
             <sup key={i}>
-              <a
-                href={`#fn-${fn[1]}`}
+              <ScrollLink
+                to={`fn-${fn[1]}`}
                 id={`fnref-${fn[1]}`}
                 className="basic-link footnote-ref"
                 aria-describedby={`fn-${fn[1]}`}
               >
                 {fn[1]}
-              </a>
+              </ScrollLink>
             </sup>
           )
         }

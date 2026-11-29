@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Footer from '@/app/components/Footer'
 import Article from '@/app/components/Article'
+import ProjectPage from '@/app/components/project/ProjectPage'
 import { getAllPosts, getPost } from '@/content'
 
 export function generateStaticParams() {
@@ -29,6 +30,8 @@ export default async function PostPage({
   const { slug } = await params
   const post = getPost(slug)
   if (!post) notFound()
+
+  if (post.kind === 'project') return <ProjectPage post={post} />
 
   return (
     <div className="w-full min-h-screen flex flex-col relative">

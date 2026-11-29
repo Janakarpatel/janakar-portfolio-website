@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import { Bitter, Crimson_Text, Inter, Noto_Music, Rasa, Sorts_Mill_Goudy } from 'next/font/google'
+import { Bitter, Inter, Libre_Baskerville, Noto_Music, Rasa, Sorts_Mill_Goudy } from 'next/font/google'
 import './globals.css'
 import LenisProvider from './components/LenisProvider'
 import { MobiusProvider } from './context/MobiusContext'
@@ -25,11 +25,11 @@ const bitter = Bitter({
   variable: '--font-bitter',
 })
 
-const crimsonText = Crimson_Text({
+const libreBaskerville = Libre_Baskerville({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-crimson',
+  variable: '--font-libre',
 })
 
 const inter = Inter({
@@ -65,12 +65,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${haskoy.variable} ${rasa.variable} ${bitter.variable} ${crimsonText.variable} ${inter.variable} ${sortsMillGoudy.variable} ${notoMusic.variable}`}
+      className={`${haskoy.variable} ${rasa.variable} ${bitter.variable} ${libreBaskerville.variable} ${inter.variable} ${sortsMillGoudy.variable} ${notoMusic.variable}`}
     >
       <head>
         <link rel="icon" href="/Frame 2.svg" type="image/svg+xml" />
       </head>
-      <body className={haskoy.className}>
+      <body className={inter.className}>
         <MobiusProvider>
           <MobiusBackground />
           <LenisProvider>

@@ -1,8 +1,11 @@
 import Image from 'next/image'
+import { CornerDownLeft } from 'lucide-react'
 import type { Post } from '@/content'
 import ProjectRichText from '@/app/components/ProjectRichText'
 import PostIndex from '@/app/components/PostIndex'
+import ScrollLink from '@/app/components/ScrollLink'
 import CodeBlock from '@/app/components/CodeBlock'
+import Demo from '@/app/components/demos/Demo'
 
 /** Shared article layout for projects, writings, and blogs (benji.org column). */
 export default function Article({ post }: { post: Post }) {
@@ -41,6 +44,15 @@ export default function Article({ post }: { post: Post }) {
                   />
                 )
               }
+              if (block.type === 'demo') {
+                return (
+                  <figure key={i} className="project-figure project-figure--wide">
+                    <Demo id={block.id} alt={block.alt} />
+                    {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+                  </figure>
+                )
+              }
+              if (block.type !== 'image') return null
               return (
                 <figure key={i} className="project-figure">
                   <div className="project-figure-frame">
@@ -69,9 +81,9 @@ export default function Article({ post }: { post: Post }) {
               {post.footnotes.map((fn) => (
                 <li key={fn.id} id={`fn-${fn.id}`}>
                   <ProjectRichText text={fn.text} />{' '}
-                  <a href={`#fnref-${fn.id}`} className="basic-link" aria-label={`Back to reference ${fn.id}`}>
-                    ↩
-                  </a>
+                  <ScrollLink to={`fnref-${fn.id}`} className="basic-link" aria-label={`Back to reference ${fn.id}`}>
+                    <CornerDownLeft size={12} strokeWidth={1.5} aria-hidden className="inline align-[-1px]" />
+                  </ScrollLink>
                 </li>
               ))}
             </ol>
